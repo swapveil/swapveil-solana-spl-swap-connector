@@ -1,0 +1,101 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Solana (SOL) Cross-Chain Swap Connector",
+    "version": "1.0.0",
+    "description": "API integration examples for swapping native Solana (SOL) to BTC, Monero, or USDT TRC20 in under 5 minutes."
+  },
+  "servers": [
+    {
+      "url": "https://swapveil.com"
+    }
+  ],
+  "paths": {
+    "/api/rates": {
+      "get": {
+        "summary": "Fetch cached 60s cryptocurrency USD spot rates",
+        "responses": {
+          "200": {
+            "description": "Spot prices map"
+          }
+        }
+      }
+    },
+    "/api/otc/status": {
+      "get": {
+        "summary": "List active non-custodial OTC receiving networks",
+        "responses": {
+          "200": {
+            "description": "Enabled networks"
+          }
+        }
+      }
+    },
+    "/api/swaps": {
+      "post": {
+        "summary": "Create a SOL to XMR swap order",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "sendCoinId",
+                  "getCoinId",
+                  "sendAmount",
+                  "destAddress"
+                ],
+                "properties": {
+                  "sendCoinId": {
+                    "type": "string",
+                    "example": "sol"
+                  },
+                  "getCoinId": {
+                    "type": "string",
+                    "example": "xmr"
+                  },
+                  "sendAmount": {
+                    "type": "number",
+                    "example": 5.0
+                  },
+                  "destAddress": {
+                    "type": "string"
+                  },
+                  "refundAddress": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Order created with deposit address"
+          }
+        }
+      }
+    },
+    "/api/swaps/{id}": {
+      "get": {
+        "summary": "Poll on-chain deposit detection and confirmation status",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current order state"
+          }
+        }
+      }
+    }
+  }
+}
